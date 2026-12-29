@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "What builds clario.mcpb, pinned apart so that installing the server does not download it.",
+  "dependencies": {
+    "esbuild": "0.28.2"
+  }
+}
