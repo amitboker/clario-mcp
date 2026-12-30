@@ -1,4 +1,4 @@
-/* uber: distribution and the field. */
+/* Field: distribution and the field. */
 import { count, percent, shekels, table, type Answer, type Source, type Sources } from "./answer.js";
 import { recurring } from "./care.js";
 import {
@@ -20,7 +20,7 @@ const THIN = 1_000;
 
 const silence = (p: Point) => `${p.lastOrder} days without an order, usually ${p.usualGap}`;
 const source = (p: Point): Source => ({
-  system: "uber",
+  system: "Field",
   record: p.name,
   says: atRisk(p) ? silence(p) : `₪${count(profit(p))} profit a month`,
 });
@@ -59,8 +59,8 @@ export function reviewPoints(input: { region?: Region | undefined; atRisk?: bool
       })),
     },
     sources: [
-      { system: "uber", record: "points of sale", says: "sales, margin and cost to serve, by month" },
-      { system: "uber", record: "orders", says: "days since the last, against the usual gap" },
+      { system: "Field", record: "points of sale", says: "sales, margin and cost to serve, by month" },
+      { system: "Field", record: "orders", says: "days since the last, against the usual gap" },
     ],
   } satisfies Answer<Record<string, unknown>>;
 }
@@ -100,7 +100,7 @@ export function whereToSell({ product }: { product: Product }) {
     return {
       text: `No suggestion for the ${product}. Every point that could sell it already does, is at risk of leaving, or has no similar point to learn from.`,
       data: { product, places: [], hold: Boolean(issue) },
-      sources: [{ system: "uber", record: product, says: "no comparable point of sale" }],
+      sources: [{ system: "Field", record: product, says: "no comparable point of sale" }],
     } satisfies Answer<Record<string, unknown>>;
   return {
     text: `${
@@ -111,7 +111,7 @@ export function whereToSell({ product }: { product: Product }) {
     )}\n\nAn estimate from similar points, not a promise.`,
     data: { product, places: found, hold: Boolean(issue) },
     sources: [
-      { system: "uber", record: top.basedOn.join(", "), says: `similar points that sell the ${product}` },
+      { system: "Field", record: top.basedOn.join(", "), says: `similar points that sell the ${product}` },
       {
         system: "Scout",
         record: product,

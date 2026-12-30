@@ -12,9 +12,9 @@ export const examples: [string, Record<string, unknown>][] = [
   ["clario_container_plan", {}],
   ["scout_container", {}],
   ["scout_plan_container", { size: "20ft" }],
-  ["uber_points_of_sale", {}],
-  ["uber_where_to_sell", { product: "enamel pot" }],
-  ["uber_plan_visits", {}],
+  ["field_points_of_sale", {}],
+  ["field_where_to_sell", { product: "enamel pot" }],
+  ["field_plan_visits", {}],
   ["care_recurring_issues", {}],
   ["care_answer_customer", { message: "My flask leaks. Order 4790." }],
 ];

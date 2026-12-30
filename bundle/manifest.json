@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "clario-mcp",
   "display_name": "Clario (preview)",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ask one question across buying, distribution and customer service, and see where the answer came from.",
-  "long_description": "A preview of Clario on the data of an invented importer of kitchen and home goods. Ask what to do with the container that just arrived: Scout works out what each product really cost, uber finds the shops to place it in, and Care says what customers complain about.\n\nIt runs on your computer and is not connected to Clario or to anything else. It asks for no key and no account, and it cannot send, order or change anything.",
+  "long_description": "A preview of Clario on the data of an invented importer of kitchen and home goods. Ask what to do with the container that just arrived: Scout works out what each product really cost, Field finds the shops to place it in, and Care says what customers complain about.\n\nIt runs on your computer and is not connected to Clario or to anything else. It asks for no key and no account, and it cannot send, order or change anything.",
   "author": {
     "name": "CNAAN",
     "url": "https://cnaan.dev"
@@ -29,7 +29,7 @@
   "tools": [
     {
       "name": "clario_container_plan",
-      "description": "What to push, where, and what to hold, across Scout, uber and Care"
+      "description": "What to push, where, and what to hold, across Scout, Field and Care"
     },
     {
       "name": "scout_container",
@@ -40,15 +40,15 @@
       "description": "What goes in the next container, and when to order it"
     },
     {
-      "name": "uber_points_of_sale",
+      "name": "field_points_of_sale",
       "description": "The real profit of each point of sale, and which are at risk"
     },
     {
-      "name": "uber_where_to_sell",
+      "name": "field_where_to_sell",
       "description": "The points that should carry a product and do not"
     },
     {
-      "name": "uber_plan_visits",
+      "name": "field_plan_visits",
       "description": "A route for each field agent, with a reason for every stop"
     },
     {
@@ -63,7 +63,7 @@
   "prompts": [
     {
       "name": "last_container",
-      "description": "One question across Scout, uber and Care, ending in a plan to approve",
+      "description": "One question across Scout, Field and Care, ending in a plan to approve",
       "text": "Which products from the last container have high profit potential, where should we place them, and do customers keep complaining about any of them? End with a plan for the field agents that I can approve, and name your sources."
     }
   ],

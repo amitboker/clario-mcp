@@ -8,18 +8,18 @@ import { answerCustomer, reviewIssues } from "./care.js";
 import { whatToDoWithContainer } from "./clario.js";
 import { agents, products, regions } from "./sample.js";
 import { planContainer, reviewContainer } from "./scout.js";
-import { planVisits, reviewPoints, whereToSell } from "./uber.js";
+import { planVisits, reviewPoints, whereToSell } from "./field.js";
 
 const server = new McpServer(
   {
     name: "clario",
     title: "Clario (preview)",
-    version: "0.2.0",
+    version: "0.3.0",
     icons: [{ src: icon, mimeType: "image/png", sizes: ["96x96"] }],
   },
   {
     instructions:
-      "A preview of Clario on sample data: an invented importer of kitchen and home goods. Scout covers buying and import, uber covers distribution and field agents (it has nothing to do with rides), and Care covers customer service. For a question that crosses them, start with clario_container_plan. Every answer lists its sources; pass them on. Tell the person the data is a sample. No tool sends, orders or changes anything: plans wait for a person to approve.",
+      "A preview of Clario on sample data: an invented importer of kitchen and home goods. Scout covers buying and import, Field covers distribution and field agents, and Care covers customer service. For a question that crosses them, start with clario_container_plan. Every answer lists its sources; pass them on. Tell the person the data is a sample. No tool sends, orders or changes anything: plans wait for a person to approve.",
   },
 );
 
@@ -51,7 +51,7 @@ server.registerTool(
   {
     title: "What to do with the last container",
     description:
-      "Joins Scout, uber and Care: which products from the last container are worth pushing, where to place them, which to hold because customers keep complaining, and a plan for the field agents. Start here. A plan only: a person approves it.",
+      "Joins Scout, Field and Care: which products from the last container are worth pushing, where to place them, which to hold because customers keep complaining, and a plan for the field agents. Start here. A plan only: a person approves it.",
     inputSchema: {},
     outputSchema: {
       container: z.string(),
@@ -134,12 +134,12 @@ server.registerTool(
   (input) => toResult(planContainer(input)),
 );
 
-/* ---- uber --------------------------------------------------------- */
+/* ---- Field --------------------------------------------------------- */
 
 server.registerTool(
-  "uber_points_of_sale",
+  "field_points_of_sale",
   {
-    title: "uber: points of sale",
+    title: "Field: points of sale",
     description:
       "The real profit of each point of sale after the goods and the cost of serving it, and which are at risk of leaving because their orders stopped.",
     inputSchema: {
@@ -167,9 +167,9 @@ server.registerTool(
 );
 
 server.registerTool(
-  "uber_where_to_sell",
+  "field_where_to_sell",
   {
-    title: "uber: where to sell a product",
+    title: "Field: where to sell a product",
     description:
       "Points of sale that do not carry a product yet, with the units and profit that similar points suggest. No similar point, no suggestion.",
     inputSchema: { product: product.describe("The product to place.") },
@@ -194,9 +194,9 @@ server.registerTool(
 );
 
 server.registerTool(
-  "uber_plan_visits",
+  "field_plan_visits",
   {
-    title: "uber: plan the visits",
+    title: "Field: plan the visits",
     description:
       "A route for each field agent, with one action at every stop: win back a point that went quiet, offer a product, or review the terms. A suggestion: nobody is notified.",
     inputSchema: {
@@ -271,7 +271,7 @@ server.registerPrompt(
   "last_container",
   {
     title: "The last container",
-    description: "One question across Scout, uber and Care, ending in a plan to approve.",
+    description: "One question across Scout, Field and Care, ending in a plan to approve.",
   },
   () => ({
     messages: [

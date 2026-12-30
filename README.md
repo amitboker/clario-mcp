@@ -8,7 +8,7 @@
 <br>
 
 [Clario](https://clario.co.il) is a business operating system for importers, distributors and consumer brands.
-**Scout** buys and imports, **uber** runs distribution and the field, and **Care** looks after customers.
+**Scout** buys and imports, **Field** runs distribution and field sales, and **Care** looks after customers.
 
 This is a preview of asking all three at once, from the assistant you already use. It runs on your computer,
 on the data of an invented importer of kitchen and home goods. No account, no key, and no connection to
@@ -28,7 +28,7 @@ is one line.
 <a href="./docs/tools.md#clario_container_plan">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/ask-dark.svg">
-    <img src="./.github/assets/ask-light.svg" alt="The question: which products from the last container are worth pushing, where should we place them, and do customers keep complaining about any of them? Scout shows the margin on each product, uber shows three shops that could sell the enamel pot, and Care shows tickets about leaking lids growing. The answer: push the enamel pot, hold the vacuum flask." width="100%">
+    <img src="./.github/assets/ask-light.svg" alt="The question: which products from the last container are worth pushing, where should we place them, and do customers keep complaining about any of them? Scout shows the margin on each product, Field shows three shops that could sell the enamel pot, and Care shows tickets about leaking lids growing. The answer: push the enamel pot, hold the vacuum flask." width="100%">
   </picture>
 </a>
 
@@ -67,11 +67,11 @@ flask stays out until its lid is fixed.
 
 <br>
 
-## uber, for distribution
+## Field, for distribution
 
 ### Which shops are really worth it?
 
-<a href="./docs/tools.md#uber_points_of_sale">
+<a href="./docs/tools.md#field_points_of_sale">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/points-dark.svg">
     <img src="./.github/assets/points-light.svg" alt="Fourteen points of sale ranked twice, by monthly sales and by monthly profit. Tel Aviv is first in sales, with ₪48,000, and eighth in profit, with ₪3,620." width="100%">
@@ -82,7 +82,7 @@ Tel Aviv buys the most and comes eighth in profit, once its thin margin and the 
 
 ### Where should Noa go today?
 
-<a href="./docs/tools.md#uber_plan_visits">
+<a href="./docs/tools.md#field_plan_visits">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/route-dark.svg">
     <img src="./.github/assets/route-light.svg" alt="A map with Noa’s route: first Ashdod, to win it back after 31 days with no order, then Rehovot and Netanya, to offer the enamel pot." width="100%">
@@ -90,7 +90,7 @@ Tel Aviv buys the most and comes eighth in profit, once its thin margin and the 
 </a>
 
 Ashdod first: it orders every 12 days and has been quiet for 31. Then two shops that should carry the enamel
-pot, judging by [similar ones that do](./docs/tools.md#uber_where_to_sell).
+pot, judging by [similar ones that do](./docs/tools.md#field_where_to_sell).
 
 <br>
 
@@ -160,10 +160,10 @@ Then ask the question at the top, or run the `last_container` prompt.
 | **Scout** | |
 | [`scout_container`](./docs/tools.md#scout_container) | What each product really cost to land, and its margin |
 | [`scout_plan_container`](./docs/tools.md#scout_plan_container) | What goes in the next container, and when to order it |
-| **uber** | |
-| [`uber_points_of_sale`](./docs/tools.md#uber_points_of_sale) | The real profit of each shop, and which are about to leave |
-| [`uber_where_to_sell`](./docs/tools.md#uber_where_to_sell) | The shops that should carry a product and do not |
-| [`uber_plan_visits`](./docs/tools.md#uber_plan_visits) | A route for each agent, with a reason for every stop |
+| **Field** | |
+| [`field_points_of_sale`](./docs/tools.md#field_points_of_sale) | The real profit of each shop, and which are about to leave |
+| [`field_where_to_sell`](./docs/tools.md#field_where_to_sell) | The shops that should carry a product and do not |
+| [`field_plan_visits`](./docs/tools.md#field_plan_visits) | A route for each agent, with a reason for every stop |
 | **Care** | |
 | [`care_recurring_issues`](./docs/tools.md#care_recurring_issues) | What customers complain about, and what is growing |
 | [`care_answer_customer`](./docs/tools.md#care_answer_customer) | A drafted reply, or a handover to a person |

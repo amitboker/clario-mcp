@@ -6,7 +6,7 @@ Each answer comes twice, as the text shown here and as structured data with the 
 
 ## clario_container_plan
 
-Joins Scout, uber and Care: which products from the last container are worth pushing, where to place them, which to hold because customers keep complaining, and a plan for the field agents. Start here. A plan only: a person approves it.
+Joins Scout, Field and Care: which products from the last container are worth pushing, where to place them, which to hold because customers keep complaining, and a plan for the field agents. Start here. A plan only: a person approves it.
 
 It takes no input.
 
@@ -27,9 +27,9 @@ It takes no input.
 > - Scout, C-118, vacuum flask: 54% margin after landed cost
 > - Care, vacuum flask: The lid leaks: 23 tickets in four weeks, up from 6
 > - Scout, C-118, enamel pot: 46% margin after landed cost
-> - uber, Netanya: does not sell the enamel pot yet
-> - uber, Nahariya: does not sell the enamel pot yet
-> - uber, Rehovot: does not sell the enamel pot yet
+> - Field, Netanya: does not sell the enamel pot yet
+> - Field, Nahariya: does not sell the enamel pot yet
+> - Field, Rehovot: does not sell the enamel pot yet
 >
 > Sample data. Nothing was sent, ordered or changed.
 
@@ -81,12 +81,12 @@ What to put in the next container, by what runs out first, how full it gets and 
 >
 > Sources
 > - Scout, food boxes: 2,520 in stock, 50 days to arrive
-> - uber, orders: 38.5 food boxes sold a day
+> - Field, orders: 38.5 food boxes sold a day
 > - Care, vacuum flask: The lid leaks, 23 tickets
 >
 > Sample data. Nothing was sent, ordered or changed.
 
-## uber_points_of_sale
+## field_points_of_sale
 
 The real profit of each point of sale after the goods and the cost of serving it, and which are at risk of leaving because their orders stopped.
 
@@ -117,12 +117,12 @@ The real profit of each point of sale after the goods and the cost of serving it
 > | Afula | North | ₪11,000 | ₪360 | 11 days ago |
 >
 > Sources
-> - uber, points of sale: sales, margin and cost to serve, by month
-> - uber, orders: days since the last, against the usual gap
+> - Field, points of sale: sales, margin and cost to serve, by month
+> - Field, orders: days since the last, against the usual gap
 >
 > Sample data. Nothing was sent, ordered or changed.
 
-## uber_where_to_sell
+## field_where_to_sell
 
 Points of sale that do not carry a product yet, with the units and profit that similar points suggest. No similar point, no suggestion.
 
@@ -145,12 +145,12 @@ Points of sale that do not carry a product yet, with the units and profit that s
 > An estimate from similar points, not a promise.
 >
 > Sources
-> - uber, Haifa, Jerusalem, Be'er Sheva, Ashdod: similar points that sell the enamel pot
+> - Field, Haifa, Jerusalem, Be'er Sheva, Ashdod: similar points that sell the enamel pot
 > - Scout, enamel pot: ₪28.72 of profit on a unit, 46%
 >
 > Sample data. Nothing was sent, ordered or changed.
 
-## uber_plan_visits
+## field_plan_visits
 
 A route for each field agent, with one action at every stop: win back a point that went quiet, offer a product, or review the terms. A suggestion: nobody is notified.
 
@@ -178,9 +178,9 @@ A route for each field agent, with one action at every stop: win back a point th
 > Waiting for a person to approve. Nobody has been told.
 >
 > Sources
-> - uber, Ashdod: 31 days without an order, usually 12
-> - uber, Nahariya: ₪3,220 profit a month
-> - uber, Be'er Sheva: 27 days without an order, usually 10
+> - Field, Ashdod: 31 days without an order, usually 12
+> - Field, Nahariya: ₪3,220 profit a month
+> - Field, Be'er Sheva: 27 days without an order, usually 10
 >
 > Sample data. Nothing was sent, ordered or changed.
 

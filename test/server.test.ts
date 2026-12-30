@@ -46,8 +46,8 @@ test("holds the most profitable product while customers keep returning it", asyn
 
 test("no other tool offers what should be held", async () => {
   const flask = { product: "vacuum flask" };
-  assert.equal((await call("uber_where_to_sell", flask)).structuredContent.hold, true);
-  assert.doesNotMatch((await call("uber_plan_visits", flask)).content[0]!.text, /Offer/);
+  assert.equal((await call("field_where_to_sell", flask)).structuredContent.hold, true);
+  assert.doesNotMatch((await call("field_plan_visits", flask)).content[0]!.text, /Offer/);
   const { left } = (await call("scout_plan_container", { size: "40ft" })).structuredContent;
   assert.deepEqual(left.map((l: { product: string }) => l.product), ["vacuum flask"]);
 });
@@ -70,7 +70,7 @@ test("a container is never filled past what it holds", async () => {
 });
 
 test("suggests a place only when a similar one sells the product", async () => {
-  const { places } = (await call("uber_where_to_sell", { product: "travel mug" })).structuredContent;
+  const { places } = (await call("field_where_to_sell", { product: "travel mug" })).structuredContent;
   assert.deepEqual(places, []);
 });
 
@@ -91,10 +91,10 @@ test("answers what is on record and hands over the rest", async () => {
 test("refuses input it does not expect", async () => {
   for (const [name, args] of [
     ["scout_plan_container", { size: "60ft" }],
-    ["uber_where_to_sell", {}],
-    ["uber_where_to_sell", { product: "../../etc/passwd" }],
-    ["uber_plan_visits", { agent: "Someone" }],
-    ["uber_points_of_sale", { atRisk: "yes" }],
+    ["field_where_to_sell", {}],
+    ["field_where_to_sell", { product: "../../etc/passwd" }],
+    ["field_plan_visits", { agent: "Someone" }],
+    ["field_points_of_sale", { atRisk: "yes" }],
     ["care_answer_customer", { message: "x".repeat(1001) }],
   ] as const)
     assert.ok((await call(name, args)).isError, `${name} ${JSON.stringify(args).slice(0, 60)}`);
@@ -111,7 +111,7 @@ test("the code has no way out: no files, network, programs or environment", () =
 });
 
 test("a route starts where it is needed and then drives to the nearest store", async () => {
-  const { plans } = (await call("uber_plan_visits", { agent: "Noa" })).structuredContent;
+  const { plans } = (await call("field_plan_visits", { agent: "Noa" })).structuredContent;
   assert.deepEqual(
     plans[0].stops.map((s: { point: string }) => s.point),
     ["Ashdod", "Rehovot", "Netanya"],

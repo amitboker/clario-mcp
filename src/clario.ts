@@ -3,7 +3,7 @@ import { count, percent, type Answer, type Source, type Sources } from "./answer
 import { recurring } from "./care.js";
 import { arrived, catalogue } from "./sample.js";
 import { byMargin } from "./scout.js";
-import { opportunities } from "./uber.js";
+import { opportunities } from "./field.js";
 
 /** From this margin, a product is worth pushing. */
 const HIGH = 0.4;
@@ -53,7 +53,7 @@ export function whatToDoWithContainer() {
     { system: "Scout", record: `${arrived.id}, ${v.product}`, says: `${percent(v.margin)} margin after landed cost` },
     ...(v.verdict === "hold"
       ? [{ system: "Care", record: v.product, says: v.reason }]
-      : v.places.map((p) => ({ system: "uber", record: p.point, says: `does not sell the ${v.product} yet` }))),
+      : v.places.map((p) => ({ system: "Field", record: p.point, says: `does not sell the ${v.product} yet` }))),
   ]);
   return {
     text: `${verdicts.map(paragraph).join("\n\n")}\n\nThe plan\n${actions
