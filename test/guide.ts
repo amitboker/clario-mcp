@@ -34,7 +34,7 @@ export async function guide({ client, call }: Awaited<ReturnType<typeof connect>
         `**Asked with** \`${JSON.stringify(args)}\`\n\n${text.replace(/^(?=.)/gm, "> ").replace(/^$/gm, ">")}`,
     );
   }
-  return `# The six tools
+  return `# The eight tools
 
 This page is written by the server itself: every description and answer below is what it returns.
 

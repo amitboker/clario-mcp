@@ -15,8 +15,8 @@ answers from a file of invented data that ships with it.
 
 These are checked in [`test/server.test.ts`](./test/server.test.ts). Run them with `npm test`.
 
-There is no Clario system behind this repository and no customer's data in it. Every store, person,
-supplier and number is made up.
+There is no Clario system behind this repository and no customer's data in it. Every product, shop,
+person, supplier and number is made up.
 
 ## Check what you download
 

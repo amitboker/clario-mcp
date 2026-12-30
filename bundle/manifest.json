@@ -2,11 +2,17 @@
   "manifest_version": "0.3",
   "name": "clario-mcp",
   "display_name": "Clario (preview)",
-  "version": "0.1.0",
-  "description": "Ask a business what needs attention, and see where every answer comes from.",
-  "long_description": "A preview of Clario on the data of an invented outdoor retailer. Ask what needs a decision this morning, where to drive first, which supplier is really cheapest, or what to answer a customer.\n\nIt runs on your computer and is not connected to Clario or to anything else. It asks for no key and no account, and it cannot send, order or change anything.",
-  "author": { "name": "CNAAN", "url": "https://cnaan.dev" },
-  "repository": { "type": "git", "url": "https://github.com/amitboker/clario-mcp.git" },
+  "version": "0.2.0",
+  "description": "Ask one question across buying, distribution and customer service, and see where the answer came from.",
+  "long_description": "A preview of Clario on the data of an invented importer of kitchen and home goods. Ask what to do with the container that just arrived: Scout works out what each product really cost, uber finds the shops to place it in, and Care says what customers complain about.\n\nIt runs on your computer and is not connected to Clario or to anything else. It asks for no key and no account, and it cannot send, order or change anything.",
+  "author": {
+    "name": "CNAAN",
+    "url": "https://cnaan.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amitboker/clario-mcp.git"
+  },
   "homepage": "https://clario.co.il",
   "documentation": "https://github.com/amitboker/clario-mcp",
   "icon": "icon.png",
@@ -15,28 +21,67 @@
     "entry_point": "server/index.mjs",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/index.mjs"]
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ]
     }
   },
   "tools": [
-    { "name": "morning_brief", "description": "What needs a decision today, the most urgent first" },
-    { "name": "list_stores", "description": "Every store against the average, and who has not been visited" },
-    { "name": "plan_visits", "description": "Today's route for each person, with the reason for the first stop" },
-    { "name": "answer_customer", "description": "A drafted reply, or a handover when a person should decide" },
-    { "name": "compare_suppliers", "description": "The real cost of a unit, after freight and duty" },
-    { "name": "find_customers", "description": "How many people are ready for an offer, and how the list was narrowed" }
+    {
+      "name": "clario_container_plan",
+      "description": "What to push, where, and what to hold, across Scout, uber and Care"
+    },
+    {
+      "name": "scout_container",
+      "description": "What each product in the last container really cost, and its margin"
+    },
+    {
+      "name": "scout_plan_container",
+      "description": "What goes in the next container, and when to order it"
+    },
+    {
+      "name": "uber_points_of_sale",
+      "description": "The real profit of each point of sale, and which are at risk"
+    },
+    {
+      "name": "uber_where_to_sell",
+      "description": "The points that should carry a product and do not"
+    },
+    {
+      "name": "uber_plan_visits",
+      "description": "A route for each field agent, with a reason for every stop"
+    },
+    {
+      "name": "care_recurring_issues",
+      "description": "What customers complain about, what is growing, and where it came from"
+    },
+    {
+      "name": "care_answer_customer",
+      "description": "A drafted reply, or a handover when a person should decide"
+    }
   ],
   "prompts": [
     {
-      "name": "start_the_day",
-      "description": "The morning brief, then the first decision worked through",
-      "text": "Give me the morning brief. Then take the most urgent item, go deeper with the tool it points to, and end with the one decision you need from me. Name your sources."
+      "name": "last_container",
+      "description": "One question across Scout, uber and Care, ending in a plan to approve",
+      "text": "Which products from the last container have high profit potential, where should we place them, and do customers keep complaining about any of them? End with a plan for the field agents that I can approve, and name your sources."
     }
   ],
-  "keywords": ["commerce", "retail", "operations", "clario"],
+  "keywords": [
+    "import",
+    "distribution",
+    "customer service",
+    "clario"
+  ],
   "license": "MIT",
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
-    "runtimes": { "node": ">=22.0.0" }
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
   }
 }

@@ -1,154 +1,233 @@
-# The six tools
+# The eight tools
 
 This page is written by the server itself: every description and answer below is what it returns.
 
 Each answer comes twice, as the text shown here and as structured data with the same `sources`.
 
-## morning_brief
+## clario_container_plan
 
-What needs a decision this morning across stores, stock and customers, in order of urgency. Start here.
+Joins Scout, uber and Care: which products from the last container are worth pushing, where to place them, which to hold because customers keep complaining, and a plan for the field agents. Start here. A plan only: a person approves it.
 
 It takes no input.
 
 **Asked with** `{}`
 
-> 4 things need a decision this morning.
+> **Hold the vacuum flask.** A 54% margin, but the lid leaks: 23 tickets in four weeks, up from 6.
 >
-> 1. **Visit Be'er Sheva today.** It sells 58% of the average store.
-> 2. **Visit Ashdod today.** It sells 62% of the average store.
-> 3. **Order 2,400 lanterns within 6 days.** Stock lasts 30 days and the best offer takes 24.
-> 4. **Offer 941 people a lantern.** They own a tent and were active this season.
+> **Push the enamel pot.** A 46% margin, with no recurring complaints. Best places: Netanya (about 116 a month, ₪3,332), Nahariya (about 77 a month, ₪2,211), Rehovot (about 47 a month, ₪1,350).
+>
+> The plan
+> 1. Warehouse: check the vacuum flasks from C-118 before any leave. They come from Supplier 07, like the ones customers returned.
+> 2. Noa: offer the enamel pot in Netanya and Rehovot.
+> 3. Daniel: offer the enamel pot in Nahariya.
+>
+> Waiting for a person to approve. Nobody has been told.
 >
 > Sources
-> - Sales, Be'er Sheva: 58% of average, last visit 22 days ago
-> - Sales, Ashdod: 62% of average, last visit 19 days ago
-> - Stock, lantern: 2,850 left, 95 sold a day
-> - Quotes, Supplier 19: 24 days to arrive
-> - Customers, audiences: 941 own a tent but no lantern
+> - Scout, C-118, vacuum flask: 54% margin after landed cost
+> - Care, vacuum flask: The lid leaks: 23 tickets in four weeks, up from 6
+> - Scout, C-118, enamel pot: 46% margin after landed cost
+> - uber, Netanya: does not sell the enamel pot yet
+> - uber, Nahariya: does not sell the enamel pot yet
+> - uber, Rehovot: does not sell the enamel pot yet
 >
 > Sample data. Nothing was sent, ordered or changed.
 
-## list_stores
+## scout_container
 
-Every store with its sales against the average and the days since anyone visited, the most urgent first.
+What each product in the last container really cost once freight and duty are added, and its margin.
+
+It takes no input.
+
+**Asked with** `{}`
+
+> Container **C-118** arrived 2 days ago, 83% full. The vacuum flask has the best margin, 54%, and the folding crate the thinnest, 27%.
+>
+> | Product | Units | Goods | Freight | Duty | Landed | Price | Margin |
+> | --- | --- | --- | --- | --- | --- | --- | --- |
+> | vacuum flask | 2,400 | ₪15.17 | ₪1.25 | ₪1.97 | ₪18.39 | ₪39.90 | 54% |
+> | enamel pot | 2,000 | ₪25.16 | ₪4.55 | ₪3.57 | ₪33.28 | ₪62.00 | 46% |
+> | travel mug | 2,400 | ₪8.14 | ₪0.72 | ₪1.06 | ₪9.92 | ₪15.90 | 38% |
+> | food boxes | 2,400 | ₪13.32 | ₪2.49 | ₪1.90 | ₪17.71 | ₪27.90 | 37% |
+> | folding crate | 2,000 | ₪10.73 | ₪3.60 | ₪1.72 | ₪16.04 | ₪21.90 | 27% |
+>
+> Sources
+> - Scout, C-118: 5 products, 56.3 m³
+> - Scout, freight: ₪27,000, shared by volume
+> - Scout, customs: 12% on goods and freight
+>
+> Sample data. Nothing was sent, ordered or changed.
+
+## scout_plan_container
+
+What to put in the next container, by what runs out first, how full it gets and when to order. Leaves out products with a recurring fault. Nothing is ordered.
+
+| Input | Takes | Required | |
+| --- | --- | --- | --- |
+| `size` | `20ft`, `40ft` | No | 20ft by default. |
+
+**Asked with** `{"size":"20ft"}`
+
+> A 20ft container, 99% full, at ₪571 of freight a cubic metre. Order within 15 days: the food boxes run out in 65, and an order takes 50.
+>
+> | Product | Units | Volume | Stock lasts |
+> | --- | --- | --- | --- |
+> | food boxes | 2,880 | 15.0 m³ | 65 days |
+> | folding crate | 1,970 | 14.8 m³ | 71 days |
+>
+> Left out: travel mug (lasts 101 days, so it can wait), enamel pot (lasts 105 days, so it can wait), vacuum flask (customers keep reporting a fault).
+>
+> Waiting for a person to approve.
+>
+> Sources
+> - Scout, food boxes: 2,520 in stock, 50 days to arrive
+> - uber, orders: 38.5 food boxes sold a day
+> - Care, vacuum flask: The lid leaks, 23 tickets
+>
+> Sample data. Nothing was sent, ordered or changed.
+
+## uber_points_of_sale
+
+The real profit of each point of sale after the goods and the cost of serving it, and which are at risk of leaving because their orders stopped.
 
 | Input | Takes | Required | |
 | --- | --- | --- | --- |
 | `region` | `North`, `Centre`, `South` | No | Only this region. |
-| `attention` | boolean | No | Only stores that need attention. |
-
-**Asked with** `{"attention":true}`
-
-> 3 of 14 stores, the most urgent first.
->
-> | Store | Region | Sales vs average | Last visit |
-> | --- | --- | --- | --- |
-> | Be'er Sheva | South | 58% | 22 days ago |
-> | Ashdod | Centre | 62% | 19 days ago |
-> | Afula | North | 88% | 33 days ago |
->
-> Sources
-> - Sales, all stores: 14 stores, against their average
-> - Visits, field log: days since the last visit to each
->
-> Sample data. Nothing was sent, ordered or changed.
-
-## plan_visits
-
-Today's route for each person in the field, with the reason for the first stop. A suggestion: nobody is notified.
-
-| Input | Takes | Required | |
-| --- | --- | --- | --- |
-| `person` | `Noa`, `Daniel`, `Yael` | No | Only this person's route. |
+| `atRisk` | boolean | No | Only points at risk of leaving. |
 
 **Asked with** `{}`
 
-> **Noa** starts in Ashdod: sells 62% of the average store.
-> Ashdod → Rehovot → Rishon → Netanya
+> 14 of 14 points of sale, by profit after the goods and the cost of serving each. At risk of leaving: **Be'er Sheva** (27 days without an order, usually 10), **Ashdod** (31 days without an order, usually 12).
 >
-> **Daniel** starts in Afula: no visit for 33 days.
-> Afula → Tiberias → Karmiel → Nahariya
->
-> **Yael** starts in Be'er Sheva: sells 58% of the average store.
-> Be'er Sheva → Kiryat Gat → Beit Shemesh → Jerusalem
+> | Point of sale | Region | Sales a month | Profit a month | Last order |
+> | --- | --- | --- | --- | --- |
+> | Haifa | North | ₪31,000 | ₪8,880 | 6 days ago |
+> | Jerusalem | South | ₪27,500 | ₪7,075 | 8 days ago |
+> | Netanya | Centre | ₪22,000 | ₪5,720 | 10 days ago |
+> | Rishon | Centre | ₪24,000 | ₪5,320 | 9 days ago |
+> | Be'er Sheva | South | ₪21,000 | ₪4,960 | 27 days ago, at risk |
+> | Ashdod | Centre | ₪19,000 | ₪4,550 | 31 days ago, at risk |
+> | Rehovot | Centre | ₪18,500 | ₪4,390 | 11 days ago |
+> | Tel Aviv | Centre | ₪48,000 | ₪3,620 | 4 days ago |
+> | Nahariya | North | ₪14,500 | ₪3,220 | 12 days ago |
+> | Beit Shemesh | South | ₪14,000 | ₪3,060 | 12 days ago |
+> | Tiberias | North | ₪13,000 | ₪2,450 | 13 days ago |
+> | Karmiel | North | ₪12,500 | ₪2,325 | 9 days ago |
+> | Kiryat Gat | South | ₪10,500 | ₪1,760 | 13 days ago |
+> | Afula | North | ₪11,000 | ₪360 | 11 days ago |
 >
 > Sources
-> - Sales, Ashdod: 62% of average, last visit 19 days ago
-> - Sales, Afula: 88% of average, last visit 33 days ago
-> - Sales, Be'er Sheva: 58% of average, last visit 22 days ago
+> - uber, points of sale: sales, margin and cost to serve, by month
+> - uber, orders: days since the last, against the usual gap
 >
 > Sample data. Nothing was sent, ordered or changed.
 
-## answer_customer
+## uber_where_to_sell
 
-Drafts a reply to a customer's message from orders, stock and policy. Refunds, damage and anything it has no record of go to a person. The sample knows tents and orders 4790, 4821 and 4833. Nothing is sent.
+Points of sale that do not carry a product yet, with the units and profit that similar points suggest. No similar point, no suggestion.
+
+| Input | Takes | Required | |
+| --- | --- | --- | --- |
+| `product` | `vacuum flask`, `enamel pot`, `food boxes`, `folding crate`, `travel mug` | Yes | The product to place. |
+
+**Asked with** `{"product":"enamel pot"}`
+
+> **Netanya** first: about 116 a month, for ₪3,332 of profit.
+>
+> | Point of sale | Agent | Units a month | Profit a month | Judging by |
+> | --- | --- | --- | --- | --- |
+> | Netanya | Noa | 116 | ₪3,332 | Haifa, Jerusalem, Be'er Sheva, Ashdod |
+> | Nahariya | Daniel | 77 | ₪2,211 | Haifa, Jerusalem, Be'er Sheva, Ashdod |
+> | Rehovot | Noa | 47 | ₪1,350 | Rishon, Karmiel |
+> | Beit Shemesh | Yael | 35 | ₪1,005 | Rishon, Karmiel |
+> | Kiryat Gat | Yael | 26 | ₪747 | Rishon, Karmiel |
+>
+> An estimate from similar points, not a promise.
+>
+> Sources
+> - uber, Haifa, Jerusalem, Be'er Sheva, Ashdod: similar points that sell the enamel pot
+> - Scout, enamel pot: ₪28.72 of profit on a unit, 46%
+>
+> Sample data. Nothing was sent, ordered or changed.
+
+## uber_plan_visits
+
+A route for each field agent, with one action at every stop: win back a point that went quiet, offer a product, or review the terms. A suggestion: nobody is notified.
+
+| Input | Takes | Required | |
+| --- | --- | --- | --- |
+| `agent` | `Noa`, `Daniel`, `Yael` | No | Only this agent. |
+| `product` | `vacuum flask`, `enamel pot`, `food boxes`, `folding crate`, `travel mug` | No | The product to offer. The enamel pot by default. |
+
+**Asked with** `{}`
+
+> **Noa**
+> 1. Ashdod. Win back: 31 days without an order, usually 12.
+> 2. Rehovot. Offer the enamel pot: about 47 a month.
+> 3. Netanya. Offer the enamel pot: about 116 a month.
+>
+> **Daniel**
+> 1. Nahariya. Offer the enamel pot: about 77 a month.
+> 2. Afula. Review the terms: only ₪360 of profit a month.
+>
+> **Yael**
+> 1. Be'er Sheva. Win back: 27 days without an order, usually 10.
+> 2. Kiryat Gat. Offer the enamel pot: about 26 a month.
+> 3. Beit Shemesh. Offer the enamel pot: about 35 a month.
+>
+> Waiting for a person to approve. Nobody has been told.
+>
+> Sources
+> - uber, Ashdod: 31 days without an order, usually 12
+> - uber, Nahariya: ₪3,220 profit a month
+> - uber, Be'er Sheva: 27 days without an order, usually 10
+>
+> Sample data. Nothing was sent, ordered or changed.
+
+## care_recurring_issues
+
+What customers complain about by product, what is growing, and the container most of it traces to.
+
+| Input | Takes | Required | |
+| --- | --- | --- | --- |
+| `product` | `vacuum flask`, `enamel pot`, `food boxes`, `folding crate`, `travel mug` | No | Only this product. |
+
+**Asked with** `{}`
+
+> **The lid leaks** (vacuum flask): 23 tickets in four weeks, up from 6. Most trace to container C-104.
+>
+> | Product | Problem | Last 4 weeks | 4 weeks before | Recurring |
+> | --- | --- | --- | --- | --- |
+> | vacuum flask | The lid leaks | 23 | 6 | Yes |
+> | food boxes | A clip broke | 5 | 5 | No |
+> | enamel pot | Arrived chipped | 3 | 3 | No |
+> | travel mug | The wrong colour came | 2 | 2 | No |
+>
+> Sources
+> - Care, vacuum flask: 29 tickets in eight weeks
+> - Care, food boxes: 10 tickets in eight weeks
+> - Care, enamel pot: 6 tickets in eight weeks
+> - Care, travel mug: 4 tickets in eight weeks
+>
+> Sample data. Nothing was sent, ordered or changed.
+
+## care_answer_customer
+
+Drafts a reply to a customer's message from their order and the policy. Faults, refunds and anything without a record go to a person, with what is already known. The sample has orders 4790, 4821 and 4833. Nothing is sent.
 
 | Input | Takes | Required | |
 | --- | --- | --- | --- |
 | `message` | string | Yes | The customer's message, in English. |
 
-**Asked with** `{"message":"Where is my order 4821?"}`
+**Asked with** `{"message":"My flask leaks. Order 4790."}`
 
-> Clario can answer this. Order 4821 was found.
+> This one goes to a person. Faults and refunds are not decided automatically. 23 tickets this month say the same about the vacuum flask.
 >
-> > It's on its way. It will be with you by 16:00 today.
->
-> Sources
-> - Orders, 4821: Out for delivery
->
-> Sample data. Nothing was sent, ordered or changed.
-
-## compare_suppliers
-
-What a lantern really costs from each supplier once freight and duty are added. The best offer changes with the quantity. Nothing is ordered.
-
-| Input | Takes | Required | |
-| --- | --- | --- | --- |
-| `quantity` | integer, 100 to 100,000 | No | Units. 2,400 by default. |
-
-**Asked with** `{"quantity":2400}`
-
-> **Supplier 19** is the best offer for 2,400 lanterns: ₪52.80 each, landed, in 24 days. Supplier 31 quotes less, ₪38.60, but lands at ₪55.33 after freight and duty.
->
-> | Supplier | Quote | Freight | Duty | Landed | Days |
-> | --- | --- | --- | --- | --- | --- |
-> | Supplier 19 | ₪42.10 | ₪5.90 | ₪4.80 | ₪52.80 | 24 |
-> | Supplier 07 | ₪43.90 | ₪5.20 | ₪4.91 | ₪54.01 | 21 |
-> | Supplier 31 | ₪38.60 | ₪11.70 | ₪5.03 | ₪55.33 | 35 |
->
-> Waiting for a person to approve.
+> > I'm sorry about that. Someone from our team will call you today.
 >
 > Sources
-> - Quotes, Supplier 19: ₪42.10 a unit, 24 days
-> - Freight, Supplier 19: ₪14,160 a shipment
-> - Customs, lanterns: 10% on goods and freight
->
-> Sample data. Nothing was sent, ordered or changed.
-
-## find_customers
-
-How many customers who own one product are ready for another, and how the list was narrowed. Counts only, no names. Nobody is contacted.
-
-| Input | Takes | Required | |
-| --- | --- | --- | --- |
-| `owns` | `tent`, `lantern`, `sleeping bag` | Yes | What they already own. |
-| `offer` | `tent`, `lantern`, `sleeping bag` | Yes | What to offer them. |
-
-**Asked with** `{"owns":"tent","offer":"lantern"}`
-
-> **941 people** are worth offering a lantern.
->
-> | Step | People |
-> | --- | --- |
-> | All customers | 18,400 |
-> | Own a tent | 2,150 |
-> | Bought or visited this season | 1,320 |
-> | No lantern yet, and a good match | 941 |
->
-> Nobody has been contacted.
->
-> Sources
-> - Customers, purchases: 2,150 own a tent
-> - Customers, activity: 1,320 active this season
+> - Care, Returns, section 2: Faults and refunds: a person decides
+> - Care, Order 4790: vacuum flask, delivered
+> - Care, vacuum flask: The lid leaks, 23 tickets
 >
 > Sample data. Nothing was sent, ordered or changed.

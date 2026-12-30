@@ -9,12 +9,14 @@ export type Result = {
 
 /** One question for each tool. */
 export const examples: [string, Record<string, unknown>][] = [
-  ["morning_brief", {}],
-  ["list_stores", { attention: true }],
-  ["plan_visits", {}],
-  ["answer_customer", { message: "Where is my order 4821?" }],
-  ["compare_suppliers", { quantity: 2400 }],
-  ["find_customers", { owns: "tent", offer: "lantern" }],
+  ["clario_container_plan", {}],
+  ["scout_container", {}],
+  ["scout_plan_container", { size: "20ft" }],
+  ["uber_points_of_sale", {}],
+  ["uber_where_to_sell", { product: "enamel pot" }],
+  ["uber_plan_visits", {}],
+  ["care_recurring_issues", {}],
+  ["care_answer_customer", { message: "My flask leaks. Order 4790." }],
 ];
 
 /** The real server, unable to write files, start programs or use a network. */

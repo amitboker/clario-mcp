@@ -1,18 +1,18 @@
 <a href="https://clario.co.il">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/hero-dark.svg">
-    <img src="./.github/assets/hero-light.svg" alt="Clario MCP. Ask your business. See where the answer came from." width="100%">
+    <img src="./.github/assets/hero-light.svg" alt="Clario MCP. One question, across your whole business." width="100%">
   </picture>
 </a>
 
 <br>
 
-[Clario](https://clario.co.il) is an operating system for commerce. This is a preview of working with it from
-the assistant you already use: ask in plain words, get the decision that is waiting, and see which records it
-came from.
+[Clario](https://clario.co.il) is a business operating system for importers, distributors and consumer brands.
+**Scout** buys and imports, **uber** runs distribution and the field, and **Care** looks after customers.
 
-It runs on your computer, on the data of an invented outdoor retailer. No account, no key, and no connection
-to anything.
+This is a preview of asking all three at once, from the assistant you already use. It runs on your computer,
+on the data of an invented importer of kitchen and home goods. No account, no key, and no connection to
+anything.
 
 <a href="https://github.com/amitboker/clario-mcp/releases/latest/download/clario.mcpb"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/add-claude-dark.svg"><img src="./.github/assets/add-claude-light.svg" alt="Download for Claude" height="44"></picture></a>
 <a href="https://cursor.com/en/install-mcp?name=clario&amp;config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIi0tYWxsb3ctZ2l0PXJvb3QiLCJnaXRodWI6YW1pdGJva2VyL2NsYXJpby1tY3AiXX0%3D"><picture><source media="(prefers-color-scheme: dark)" srcset="./.github/assets/add-cursor-dark.svg"><img src="./.github/assets/add-cursor-light.svg" alt="Add to Cursor" height="44"></picture></a>
@@ -23,81 +23,100 @@ is one line.
 
 <br>
 
-## What needs a decision this morning?
+## The question no single system can answer
 
-<a href="./docs/tools.md#morning_brief">
+<a href="./docs/tools.md#clario_container_plan">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/morning-dark.svg">
-    <img src="./.github/assets/morning-light.svg" alt="Four decisions, each with a small chart of the figure behind it: visit Be’er Sheva, visit Ashdod, order 2,400 lanterns within 6 days, and offer 941 people a lantern." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/ask-dark.svg">
+    <img src="./.github/assets/ask-light.svg" alt="The question: which products from the last container are worth pushing, where should we place them, and do customers keep complaining about any of them? Scout shows the margin on each product, uber shows three shops that could sell the enamel pot, and Care shows tickets about leaking lids growing. The answer: push the enamel pot, hold the vacuum flask." width="100%">
   </picture>
 </a>
 
-The brief looks across stores, stock and customers, and puts the most urgent first.
+Scout alone would push the vacuum flask, with the best margin in the container at 54%. Care knows it leaks.
+So the plan is the enamel pot, at 46%, in Netanya, Nahariya and Rehovot, and a check on the flasks before any
+leave the warehouse.
+
+It ends as a plan for the field agents, and it waits for a person to approve.
 
 <br>
 
-## Which stores need a visit?
+## Scout, for buying and import
 
-<a href="./docs/tools.md#list_stores">
+### What did the last container really cost?
+
+<a href="./docs/tools.md#scout_container">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/stores-dark.svg">
-    <img src="./.github/assets/stores-light.svg" alt="Fourteen stores against the average. Three are marked: Afula, with no visit for 33 days, Ashdod at 62% and Be’er Sheva at 58%." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/container-dark.svg">
+    <img src="./.github/assets/container-light.svg" alt="Container C-118 from the side, 83% full. Below it, the price of each product split into goods, freight, duty and margin: vacuum flask 54%, enamel pot 46%, travel mug 38%, food boxes 37% and folding crate 27%." width="100%">
   </picture>
 </a>
 
-Weak sales raise a flag. So does a store nobody has been to for a month.
+Freight is shared by the space each product takes, so a folding crate pays far more of it than a flask.
+
+### What goes in the next one?
+
+<a href="./docs/tools.md#scout_plan_container">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/next-dark.svg">
+    <img src="./.github/assets/next-light.svg" alt="Two ways to ship the next order. A 20 foot container is 99% full, at ₪571 of freight a cubic metre. A 40 foot one is 56% full, at ₪712." width="100%">
+  </picture>
+</a>
+
+What runs out first goes in first. A 20 foot container fills up and brings freight to ₪571 a cubic metre. The
+flask stays out until its lid is fixed.
 
 <br>
 
-## Where should Noa go today?
+## uber, for distribution
 
-<a href="./docs/tools.md#plan_visits">
+### Which shops are really worth it?
+
+<a href="./docs/tools.md#uber_points_of_sale">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/points-dark.svg">
+    <img src="./.github/assets/points-light.svg" alt="Fourteen points of sale ranked twice, by monthly sales and by monthly profit. Tel Aviv is first in sales, with ₪48,000, and eighth in profit, with ₪3,620." width="100%">
+  </picture>
+</a>
+
+Tel Aviv buys the most and comes eighth in profit, once its thin margin and the cost of serving it are counted.
+
+### Where should Noa go today?
+
+<a href="./docs/tools.md#uber_plan_visits">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/route-dark.svg">
-    <img src="./.github/assets/route-light.svg" alt="A map with Noa’s route: first Ashdod, which sells 62% of the average store, then Rehovot, Rishon and Netanya." width="100%">
+    <img src="./.github/assets/route-light.svg" alt="A map with Noa’s route: first Ashdod, to win it back after 31 days with no order, then Rehovot and Netanya, to offer the enamel pot." width="100%">
   </picture>
 </a>
 
-Ashdod, Rehovot, Rishon and Netanya. It starts where the visit matters most, then drives to the nearest next.
+Ashdod first: it orders every 12 days and has been quiet for 31. Then two shops that should carry the enamel
+pot, judging by [similar ones that do](./docs/tools.md#uber_where_to_sell).
 
 <br>
 
-## Which supplier is really cheapest?
+## Care, for customers
 
-<a href="./docs/tools.md#compare_suppliers">
+### What do they keep complaining about?
+
+<a href="./docs/tools.md#care_recurring_issues">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/suppliers-dark.svg">
-    <img src="./.github/assets/suppliers-light.svg" alt="The cost of a lantern from three suppliers, split into quote, freight and duty. For 2,400 lanterns Supplier 19 is cheapest at ₪52.80 each. For 6,000 it is Supplier 31 at ₪47.61." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/issues-dark.svg">
+    <img src="./.github/assets/issues-light.svg" alt="Tickets a week about leaking flask lids: 1, 2, 1, 2, then 3, 5, 7 and 8. That is 23 in four weeks, up from 6. Complaints about food boxes, the enamel pot and the travel mug stay flat." width="100%">
   </picture>
 </a>
 
-The lowest quote loses at 2,400 lanterns, where Supplier 19 lands at ₪52.80 each. At 6,000 it wins, at ₪47.61.
+23 tickets in four weeks, up from 6, and most trace to one earlier container.
 
-<br>
+### What do we answer?
 
-## What do we answer?
-
-<a href="./docs/tools.md#answer_customer">
+<a href="./docs/tools.md#care_answer_customer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/customer-dark.svg">
-    <img src="./.github/assets/customer-light.svg" alt="Two customers. One asks where order 4821 is, and Clario drafts an answer from the order. The other wants a refund for something torn, and it goes to a person, as the returns policy says." width="100%">
+    <img src="./.github/assets/customer-light.svg" alt="Two customers. One asks where order 4821 is, and Care drafts an answer from the order. The other says a flask leaks, and it goes to a person, along with the 23 tickets that say the same." width="100%">
   </picture>
 </a>
 
-It drafts what it can answer from a record. What a person should decide goes to a person.
-
-<br>
-
-## Who might want a lantern?
-
-<a href="./docs/tools.md#find_customers">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/people-dark.svg">
-    <img src="./.github/assets/people-light.svg" alt="18,400 customers drawn as rows of marks. 2,150 own a tent, 1,320 of those were active this season, and 941 of those have no lantern yet." width="100%">
-  </picture>
-</a>
-
-941 people, and the way it got to them. Counts only, no names.
+It drafts what it can answer from a record. A fault or a refund goes to a person, with what is already known.
 
 <br>
 
@@ -128,24 +147,30 @@ These two, and the buttons for Cursor and VS Code, need [Node](https://nodejs.or
 start takes a few seconds while it builds. `--allow-git=root` lets npm 12 install this one package from
 GitHub, and nothing else from git.
 
-Then ask any of the questions above, or run the `start_the_day` prompt.
+Then ask the question at the top, or run the `last_container` prompt.
 
 <br>
 
-## Six tools
+## Eight tools
 
 | Tool | What you get |
 | --- | --- |
-| [`morning_brief`](./docs/tools.md#morning_brief) | What needs a decision today, the most urgent first |
-| [`list_stores`](./docs/tools.md#list_stores) | Every store against the average, and who has not been visited |
-| [`plan_visits`](./docs/tools.md#plan_visits) | Today's route for each person, with the reason for the first stop |
-| [`answer_customer`](./docs/tools.md#answer_customer) | A drafted reply, or a handover when a person should decide |
-| [`compare_suppliers`](./docs/tools.md#compare_suppliers) | The real cost of a unit, after freight and duty |
-| [`find_customers`](./docs/tools.md#find_customers) | How many people are ready for an offer, and how the list was narrowed |
+| **Across Clario** | |
+| [`clario_container_plan`](./docs/tools.md#clario_container_plan) | What to push, where, and what to hold |
+| **Scout** | |
+| [`scout_container`](./docs/tools.md#scout_container) | What each product really cost to land, and its margin |
+| [`scout_plan_container`](./docs/tools.md#scout_plan_container) | What goes in the next container, and when to order it |
+| **uber** | |
+| [`uber_points_of_sale`](./docs/tools.md#uber_points_of_sale) | The real profit of each shop, and which are about to leave |
+| [`uber_where_to_sell`](./docs/tools.md#uber_where_to_sell) | The shops that should carry a product and do not |
+| [`uber_plan_visits`](./docs/tools.md#uber_plan_visits) | A route for each agent, with a reason for every stop |
+| **Care** | |
+| [`care_recurring_issues`](./docs/tools.md#care_recurring_issues) | What customers complain about, and what is growing |
+| [`care_answer_customer`](./docs/tools.md#care_answer_customer) | A drafted reply, or a handover to a person |
 
 **It shows its sources.** An answer without one does not compile.<br>
-**It does not guess.** With no record of something, it says so.<br>
-**It does not act.** It suggests, and a person decides.
+**It does not guess.** With no similar shop or record to go by, it says so.<br>
+**It does not act.** It plans, and a person approves.
 
 <br>
 
@@ -158,8 +183,9 @@ Then ask any of the questions above, or run the `start_the_day` prompt.
   </picture>
 </a>
 
-The numbers are worked out by the tools, but the business is invented: every store, person, supplier and
-customer. This server is not connected to Clario, and there is no setting that connects it. The tests run the
+The numbers are worked out by the tools, but the business is invented: every product, shop, person and
+supplier. This server is not connected to Clario, and there is no setting that connects it. It shows how the
+capabilities are meant to work together, not which of them are available today. The tests run the
 real server with the network, writing files and starting programs blocked. [Read how](./SECURITY.md).
 
 <br>

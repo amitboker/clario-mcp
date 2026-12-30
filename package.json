@@ -1,7 +1,7 @@
 {
   "name": "clario-mcp",
-  "version": "0.1.0",
-  "description": "Ask a business what needs attention, and see where every answer comes from. A preview of Clario over the Model Context Protocol, on sample data.",
+  "version": "0.2.0",
+  "description": "Ask one question across buying, distribution and customer service. A preview of Clario over the Model Context Protocol, on sample data.",
   "license": "MIT",
   "author": "CNAAN (https://cnaan.dev)",
   "homepage": "https://clario.co.il",
@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/amitboker/clario-mcp.git"
   },
-  "keywords": ["mcp", "mcp-server", "model-context-protocol", "commerce", "retail", "clario"],
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "import", "distribution", "customer-service", "clario"],
   "type": "module",
   "bin": { "clario-mcp": "dist/index.js" },
   "files": ["dist"],
