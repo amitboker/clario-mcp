@@ -1,8 +1,13 @@
 # Security
 
-## What this server can reach
+## It reaches nothing but itself
 
-Nothing but itself. It is a small program that runs on your computer, started by your MCP client, and
+<picture>
+  <source media="(max-width: 600px)" srcset="./.github/assets/reach-phone.svg">
+  <img src="./.github/assets/reach.svg" alt="On your computer, Claude talks to Clario MCP, which reads only the sample data that comes with it. Your files, the internet and Clario’s systems are not connected." width="100%">
+</picture>
+
+It is a small program that runs on your computer, started by your MCP client, and
 answers from a file of invented data that ships with it.
 
 | It does not | How you can tell |

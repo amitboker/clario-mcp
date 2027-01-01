@@ -121,14 +121,21 @@ test("a route starts where it is needed and then drives to the nearest store", a
 test("the pages show what the server really answers", async () => {
   assert.equal(read("docs/tools.md"), await guide(server), "run npm run docs");
   const readme = read("README.md");
+  const { full, lines } = (await call("scout_container")).structuredContent;
   const { verdicts } = (await call("clario_container_plan")).structuredContent;
-  const plan = (await call("scout_plan_container")).structuredContent;
+  const { plans } = (await call("field_plan_visits", { agent: "Noa" })).structuredContent;
   const [issue] = (await call("care_recurring_issues")).structuredContent.issues;
+  const { reply } = (await call("care_answer_customer", { message: "My flask leaks. Order 4790." }))
+    .structuredContent;
+  assert.match(reply, /will call you today/);
+  assert.equal(verdicts[1].places.length, 3);
+  const percent = (share: number) => `${Math.round(share * 100)}%`;
   for (const shown of [
-    ...verdicts.map((v: { margin: number }) => `${Math.round(v.margin * 100)}%`),
-    ...verdicts[1].places.map((p: { point: string }) => p.point),
-    `${issue.tickets} tickets`,
-    `₪${plan.freightPerCubicMetre}`,
+    `${percent(full)} full`,
+    ...lines.map((l: { product: string; margin: number }) => `${l.product} ${percent(l.margin)}`),
+    ...plans[0].stops.map((s: { point: string }) => s.point),
+    `${issue.tickets} complaints in four weeks`,
+    `up from ${issue.before}`,
   ])
     assert.ok(readme.includes(shown), `README.md does not mention ${shown}`);
 });
